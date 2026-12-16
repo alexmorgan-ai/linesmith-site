@@ -629,7 +629,7 @@
       <td class="ag">${AGENTS[i].id}<small>${AGENTS[i].eng}</small></td>
       <td class="task">${r.task ? `<i style="background:${r.task.color}"></i>${esc(r.task.s)}` : (T > 0 ? '<span class="dim">between tasks</span>' : '<span class="dim">queued</span>')}</td>
       <td><span class="chip ${r.state}">${r.label}</span></td>
-      <td class="num hide-s">${r.on ? fmt(r.on) : '·'}</td><td class="num hide-s">${r.ck}</td><td class="num hide-s">${r.rt}</td></tr>`).join('');
+      <td class="num hide-s hide-m">${r.on ? fmt(r.on) : '·'}</td><td class="num hide-s">${r.ck}</td><td class="num hide-s hide-m">${r.rt}</td></tr>`).join('');
     const working = rows.filter((r) => ['work', 'ckpt', 'retry', 'hand'].includes(r.state)).length;
     const waiting = run.tasks.filter((t) => stateOf(t, T) === 'wait').length;
     const doneN = run.tasks.filter((t) => stateOf(t, T) === 'done').length;

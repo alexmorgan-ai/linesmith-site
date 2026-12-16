@@ -512,6 +512,7 @@ body { overflow-x: clip; }
 .hero { padding-top: clamp(28px, 4vw, 52px); }
 .hero-band .display { font-size: clamp(44px, 5.4vw, 78px); }
 .btn.sm:has(.long) { gap: 0; }
+.btn.sm .long { margin-left: .28em; }
 
 /* glossary: plain-language definitions for product jargon */
 .gl { position: relative; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; border-radius: 3px; }
@@ -645,3 +646,5 @@ footer nav { gap: 4px 20px; }
 @media (max-width: 560px) { .repo-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 359px) { .nav .btn.sm .long { display: none; } }
 .room-grid > * { min-width: 0; }
+
+@media (max-width: 1500px) { #fleet-t .hide-m { display: none; } }

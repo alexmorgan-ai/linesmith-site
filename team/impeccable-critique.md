@@ -53,3 +53,21 @@ The world (transit map) is distinct and is the one thing competitors can't copy.
 - Can the end of the demo feel like a ship moment instead of a clock that says "live"?
 
 Questions skipped: one-shot run, no user present to answer; the owner's brief already fixes scope (full pipeline, all heuristics >= good).
+
+## Re-critique (after, 16 Dec 2026, live, 1440 and 390)
+
+| # | Heuristic | Before | After | Note |
+|---|-----------|--------|-------|------|
+| 1 | Visibility of System Status | 3 | 4 | One clock; phase rail Plan/Build/Gates/Live with aria-current; ship card at run end. |
+| 2 | Match System / Real World | 3 | 3 | Glossary tooltips on ADR and tier, Checkpoints spelled out; agent ids unified (ag-1). |
+| 3 | User Control and Freedom | 3 | 3 | Mobile menu (Esc/outside close), "Run it again" / "Open the fleet" on ship card. |
+| 4 | Consistency and Standards | 3 | 4 | One CTA label "Join the waitlist" everywhere; ag-n ids in map and fleet. |
+| 5 | Error Prevention | 3 | 3 | Unchanged, already good. |
+| 6 | Recognition Rather Than Recall | 3 | 3 | Fleet fits 390 (Agent/Task/State), desktop drops Time/Retries under 1500 px so tasks read. |
+| 7 | Flexibility and Efficiency | n/a | n/a | Single-task landing. |
+| 8 | Aesthetic and Minimalist Design | 2 | 3 | Map is the hero, visible at 1440x900 from y≈460; hero mini-board deleted; 11.2k → 10.8k desktop, 17.2k → 16.1k mobile. Still long. |
+| 9 | Error Recovery | 2 | 3 | Empty / missing @ / no TLD / spaces / server-invalid / 429 / offline / already-on-list messages; aria-invalid + describedby + role=alert, red border + icon. |
+| 10 | Help and Documentation | 3 | 3 | FAQ + glossary. |
+| **Total** | | **25/36** | **32/36** | **Good (89%)**, every heuristic >= 3 (good). |
+
+Contrast: white-on-ember moved to ember-deep (5.2:1), moss text to moss-ink. Remaining P3: mobile length, train tag can sit on a feature label mid-run for a second.
