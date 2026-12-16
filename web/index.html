@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linesmith: specs in, reviewed pull requests out</title>
+<meta name="description" content="Linesmith is a managed software factory for engineering teams. Connect a repo and a tracker; agents build in isolated worktrees, get judged by locked tests written from your spec, and every PR arrives with a risk tier and provenance.">
+<link rel="canonical" href="https://linesmith.alexmorgan.workers.dev/">
+<meta name="theme-color" content="#f4f2ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linesmith">
+<meta property="og:title" content="Linesmith: specs in, reviewed pull requests out">
+<meta property="og:description" content="A managed software factory. Agents in isolated worktrees, tests they can't edit, risk-tiered review, provenance on every PR. Private beta waitlist open.">
+<meta property="og:url" content="https://linesmith.alexmorgan.workers.dev/">
+<meta property="og:image" content="https://linesmith.alexmorgan.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linesmith: specs in, reviewed pull requests out. Eight stations from Spec to Learn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alex_morgan_ai">
+<meta name="twitter:creator" content="@alex_morgan_ai">
+<meta name="twitter:title" content="Linesmith: specs in, reviewed pull requests out">
+<meta name="twitter:description" content="A managed software factory for engineering teams. Private beta waitlist open.">
+<meta name="twitter:image" content="https://linesmith.alexmorgan.workers.dev/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Linesmith build log" href="/log/rss.xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=6">
+<script defer src="https://analytics.pomegra.io/script.js" data-website-id="048496bc-76e2-4c30-9b20-daa924356293" data-domains="linesmith.alexmorgan.workers.dev" data-exclude-hash="true" data-exclude-search="true"></script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Linesmith home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#17160f"/><path d="M4.5 13h13" stroke="#f4f2ec" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f4f2ec"/><circle cx="12.5" cy="13" r="2" fill="#f4f2ec"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>
+      Linesmith
+    </a>
+    <ul>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#metrics">Metrics</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="/log/">Log</a></li>
+    </ul>
+    <a class="btn" href="#join" data-umami-event="nav_join">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1 class="display">Specs in.<br><span class="dim">Reviewed pull requests out.</span></h1>
+    <div class="grid">
+      <div>
+        <p class="lede">Linesmith is a managed software factory for engineering teams. Connect a repo and a tracker. Agents plan the work, build it in parallel worktrees, and get judged by tests written from your spec before any code exists. You review what's risky. Everything ships with receipts.</p>
+
+        <form class="wl" id="join" novalidate>
+          <div class="row">
+            <div class="field">
+              <label class="sr" for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <button class="btn sig" type="submit" id="f-go" data-umami-event="waitlist_step1">Join the waitlist <span class="arr" aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="more" id="f-more" hidden>
+            <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Northwind"></div>
+            <div class="field"><label for="f-size">Engineering team size</label>
+              <select id="f-size" name="size"><option value="">Choose one</option><option>1-9</option><option>10-49</option><option>50-99</option><option>100-200</option><option>200+</option></select></div>
+            <div class="field span2"><label for="f-role">Your role</label>
+              <select id="f-role" name="role"><option value="">Choose one</option><option>Engineering manager</option><option>Staff / principal engineer</option><option>CTO / VP Engineering</option><option>Software engineer</option><option>Platform / DevEx</option><option>Product</option><option>Other</option></select></div>
+            <div class="field span2"><label for="f-auto">What would you automate first? <i>(optional, but it moves pilots)</i></label>
+              <textarea id="f-auto" name="automate" maxlength="600" placeholder="e.g. the dependency bumps nobody picks up, or flaky-test fixes in our payments service"></textarea></div>
+            <input class="hp" type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="submitrow span2">
+              <button class="btn sig" type="submit" id="f-submit" data-umami-event="waitlist_submit">Reserve my spot <span class="arr" aria-hidden="true">&rarr;</span></button>
+              <span class="note" style="margin:0">No spam. One email when your wave opens.</span>
+            </div>
+          </div>
+          <p class="err" id="f-err" role="alert"></p>
+          <div class="count" id="count" aria-live="polite"><span class="pulse" aria-hidden="true"></span><span id="count-t">Private beta waitlist is open</span></div>
+        </form>
+
+        <div class="done" id="done" hidden aria-live="polite">
+          <div class="pos"><strong id="d-pos">#1</strong><span id="d-of">on the waitlist</span></div>
+          <p id="d-msg">Invite 3 teammates to jump ahead. Each signup through your link moves you up 5 places.</p>
+          <div class="ladder" aria-hidden="true"><div></div><div></div><div></div></div>
+          <div class="ladder-l" id="d-refs">0 of 3 invites joined</div>
+          <div class="reflink">
+            <label class="sr" for="d-link">Your referral link</label>
+            <input id="d-link" readonly value="">
+            <button class="btn ghost" type="button" id="d-copy" data-umami-event="ref_copy">Copy</button>
+          </div>
+          <div class="share">
+            <a class="btn ghost" id="d-x" target="_blank" rel="noopener" data-umami-event="share_x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg>Share on X</a>
+            <a class="btn ghost" id="d-li" target="_blank" rel="noopener" data-umami-event="share_linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11z"/></svg>Share on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <aside aria-label="At a glance">
+        <p>For teams of 10 to 200 engineers who already use AI in the editor and want it to own whole tickets without lowering the bar.</p>
+        <ul class="facts">
+          <li><b>In</b><span>Specs from Linear, Jira or GitHub Issues</span></li>
+          <li><b>Out</b><span>PRs with tests, a risk tier and provenance</span></li>
+          <li><b>Models</b><span>Your keys. Any frontier model, per station</span></li>
+          <li><b>Runs</b><span>Our runners, or in your VPC for design partners</span></li>
+          <li><b>Status</b><span>Pre-launch. Private beta opens in waves</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="ribbon" id="ribbon" aria-label="The eight stations">
+      <span class="token" id="token" aria-hidden="true"></span>
+      <ol>
+        <li><div class="n">01</div><div class="t">Spec</div><div class="d">Ticket becomes a contract</div></li>
+        <li><div class="n">02</div><div class="t">Plan</div><div class="d">Cut into parallel slices</div></li>
+        <li><div class="n">03</div><div class="t">Build</div><div class="d">Agents in isolated worktrees</div></li>
+        <li><div class="n">04</div><div class="t">Verify</div><div class="d">Locked tests decide</div></li>
+        <li><div class="n">05</div><div class="t">Review</div><div class="d">Routed by risk tier</div></li>
+        <li><div class="n">06</div><div class="t">Ship</div><div class="d">Gates, preview, rollback</div></li>
+        <li><div class="n">07</div><div class="t">Run</div><div class="d">Agents triage alerts</div></li>
+        <li><div class="n">08</div><div class="t">Learn</div><div class="d">Incidents become tests</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Watch a spec go down the line.</h2>
+      <p class="lede">Pick a ticket and run it. This is a simulated run, scripted from how the factory works: same stations, same gates, no model calls, same result every time.</p>
+    </div>
+
+    <div class="room" id="room">
+      <div class="room-top">
+        <span class="path">linesmith / <b>northwind</b> / billing-api</span>
+        <span class="sim">simulated &middot; deterministic &middot; time compressed</span>
+      </div>
+      <div class="specs" role="group" aria-label="Sample specs">
+        <button class="spec" data-spec="0" aria-pressed="true"><span class="k">BILL-412 <span class="tier t1">Tier 1</span></span><span class="s">Invoice due dates drift by a day for customers west of UTC</span></button>
+        <button class="spec" data-spec="1" aria-pressed="false"><span class="k">API-219 <span class="tier t2">Tier 2</span></span><span class="s">Rate-limit the public export API per workspace</span></button>
+        <button class="spec" data-spec="2" aria-pressed="false"><span class="k">AUTH-88 <span class="tier t3">Tier 3</span></span><span class="s">Add SAML single sign-on for enterprise workspaces</span></button>
+      </div>
+      <div class="controls">
+        <button class="btn sig" id="run" data-umami-event="demo_run">Run the line <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <button class="btn ghost" id="speed1" aria-pressed="true">1&times;</button>
+        <button class="btn ghost" id="speed4" aria-pressed="false">4&times;</button>
+        <span class="clock" id="clock">T+00:00 &middot; idle</span>
+      </div>
+      <div class="line" id="line">
+        <div class="st" data-st="spec"><div class="nm">Spec</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="plan"><div class="nm">Plan</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="build"><div class="nm">Build</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="verify"><div class="nm">Verify</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="review"><div class="nm">Review</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="ship"><div class="nm">Ship</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="run"><div class="nm">Run</div><div class="meta">waiting</div></div>
+        <div class="st" data-st="learn"><div class="nm">Learn</div><div class="meta">waiting</div></div>
+        <span class="prog" id="prog"></span>
+      </div>
+      <div class="bays">
+        <div class="bay log">
+          <h4>Line log <span id="log-n">0 events</span></h4>
+          <ol id="log" aria-live="off"><li class="empty">Pick a spec above and press <b>Run the line</b>. Events from every station land here.</li></ol>
+        </div>
+        <div class="bay">
+          <h4>Workcells <span id="cells-n">0 agents</span></h4>
+          <div class="cells" id="cells"><div class="out"><p class="waiting">Agents spawn here, one per slice, each in its own git worktree.</p></div></div>
+          <div class="tests" id="tests" hidden>
+            <h4>Verify <span id="tests-n"></span></h4>
+            <ul id="tests-l"></ul>
+            <div class="lockbar" id="lockbar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span id="lock-t">tests locked</span></div>
+          </div>
+        </div>
+        <div class="bay out">
+          <h4>Pull request <span id="pr-state">not yet</span></h4>
+          <div id="pr"><p class="waiting">The PR appears when Verify is green: diff, risk tier, review route and a provenance manifest.</p></div>
+          <div class="runm" id="runm" hidden>
+            <div><b id="m-lead">0m</b><span>lead time, spec to merge</span></div>
+            <div><b id="m-edits">0</b><span>human edits to code</span></div>
+            <div><b id="m-tests">0/0</b><span>locked tests passing</span></div>
+            <div><b id="m-cost">$0.00</b><span>model spend, your keys</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="room-foot">
+        <span>Real runs take tens of minutes, mostly waiting on CI. Numbers in the demo are scripted, not customer results.</span>
+        <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">The open blueprint behind it &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Eight stations. A contract at each one.</h2>
+      <p class="lede">Every station has an input it accepts, an output it must produce, and a gate it has to pass. When a gate fails, the line stops at that station, not in production.</p>
+    </div>
+    <ol class="stations">
+      <li><span class="n">01</span><span class="t">Spec</span><p>The ticket is rewritten as a contract: acceptance criteria, out of scope, affected surfaces. A vague spec goes back to its author with specific questions instead of guesses.</p><span class="ctl"><b>You set</b>Which labels enter the line</span></li>
+      <li><span class="n">02</span><span class="t">Plan</span><p>The planner reads a map of the repo and cuts the spec into slices that can be built in parallel without two agents touching the same files.</p><span class="ctl"><b>You set</b>Max parallel agents, forbidden paths</span></li>
+      <li><span class="n">03</span><span class="t">Build</span><p>Each slice gets its own agent in its own git worktree and container. Agents can run the code. They can't see each other's branches or your secrets.</p><span class="ctl"><b>You set</b>Model per station, budget per run</span></li>
+      <li class="key"><span class="n">04</span><span class="t">Verify</span><p>Before any code is written, tests are generated from the acceptance criteria, run red against main, then locked by hash. Agents can read them. They can't edit them.</p><span class="ctl"><b>You set</b>Who can unlock a test (people only)</span></li>
+      <li><span class="n">05</span><span class="t">Review</span><p>Each PR gets a risk tier from what it touches. Tier 1 merges on green with a spot check. Tier 3 waits for two code owners and a security pass.</p><span class="ctl"><b>You set</b>Tier rules as code, CODEOWNERS</span></li>
+      <li><span class="n">06</span><span class="t">Ship</span><p>Preview environment, your CI, progressive rollout behind your feature flags. A failed health check rolls back on its own.</p><span class="ctl"><b>You set</b>Gates, rollout steps, freeze windows</span></li>
+      <li><span class="n">07</span><span class="t">Run</span><p>Alerts and error spikes go to a triage agent that links them to the change most likely behind them and drafts the fix as a new spec.</p><span class="ctl"><b>You set</b>Which alerts page a person first</span></li>
+      <li><span class="n">08</span><span class="t">Learn</span><p>Every escaped defect becomes a regression test, a lint rule or an eval that the next run has to pass. The line gets stricter over time, not looser.</p><span class="ctl"><b>You set</b>What gets promoted to a rule</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap lock">
+    <div>
+      <h2 class="h">Agents don't grade their own homework.</h2>
+      <p class="lede">The fastest way for an agent to fix a failing test is to change the test. In Linesmith that path doesn't exist.</p>
+      <ul class="pts">
+        <li><b>Tests come first.</b> Verify writes them from the acceptance criteria and runs them against main, where they have to fail. A test that passes before the change tests nothing.</li>
+        <li><b>Then they're locked.</b> Test files are hashed into the run manifest and mounted read-only in every worktree.</li>
+        <li><b>Only people unlock.</b> If a test is wrong, the agent asks on the ticket. A person changes the contract, and the change is on the record.</li>
+      </ul>
+    </div>
+    <div class="term" role="img" aria-label="Terminal: an agent's attempt to edit a locked test is denied and turned into a question on the ticket">
+<pre><span class="c">$ linesmith run API-219</span>
+<span class="a">[verify]</span> 9 tests generated from 4 acceptance criteria
+<span class="a">[verify]</span> baseline on main: <span class="r">9 failing</span> <span class="c">(expected)</span>
+<span class="a">[verify]</span> <span class="o">locked</span> tests/export/ratelimit.spec.ts <span class="c">sha256:4be1..9c02</span>
+<span class="a">[build ]</span> a2 wt/api-219-a2  slice: limiter middleware
+<span class="a">[build ]</span> a2 edit src/export/limiter.ts      <span class="g">+61</span> <span class="r">-4</span>
+<span class="a">[build ]</span> a2 edit tests/export/ratelimit.spec.ts
+         <span class="r">x write denied: locked by verify (sha256:4be1..9c02)</span>
+         <span class="o">-> question on API-219: "429 body: JSON or empty?"</span>
+<span class="a">[spec  ]</span> answered by @dana: JSON {"retry_after": seconds}
+<span class="a">[verify]</span> <span class="g">9/9 passing</span> <span class="c">· lock intact · 0 test edits</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Run it like a factory. Measure it like one.</h2>
+      <p class="lede">Copilot dashboards count suggestions accepted. We count what reaches main, how long it took, and what came back.</p>
+    </div>
+    <div class="dash" aria-label="Mock factory metrics dashboard with sample data">
+      <div class="bar"><span class="ttl">Factory floor</span><span class="mono" style="color:var(--ink-3)">northwind &middot; 3 repos</span>
+        <div class="flt"><span class="on">8 weeks</span><span>All repos</span><span>All tiers</span></div></div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Lead time, spec to merge</div><div class="v">1d 4h <small>p50</small></div><div class="dl dn">&darr; 38% since week 1</div><svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#17160f" stroke-width="1.5" points="0,6 17,9 34,8 51,14 68,17 85,21 102,24 120,27"/></svg></div>
+        <div class="kpi"><div class="l">Merged with no human edits</div><div class="v">61<small>%</small></div><div class="dl up">&uarr; 19 pts since week 1</div><svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#17160f" stroke-width="1.5" points="0,26 17,24 34,22 51,23 68,17 85,14 102,11 120,9"/></svg></div>
+        <div class="kpi"><div class="l">Escaped defects per 100 PRs</div><div class="v">1.8</div><div class="dl dn">&darr; 1.1 since week 1</div><svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#e4500f" stroke-width="1.5" points="0,8 17,10 34,7 51,13 68,15 85,14 102,19 120,21"/></svg></div>
+        <div class="kpi"><div class="l">Review minutes per PR</div><div class="v">7.5<small>m</small></div><div class="dl dn">&darr; 42% since week 1</div><svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#17160f" stroke-width="1.5" points="0,5 17,7 34,11 51,10 68,15 85,18 102,20 120,22"/></svg></div>
+      </div>
+      <div class="lower">
+        <div class="chart">
+          <h5>PRs merged per week <span><span><i class="c1"></i>Tier 1</span><span><i class="c2"></i>Tier 2</span><span><i class="c3"></i>Tier 3</span></span></h5>
+          <div class="bars" id="bars"></div>
+          <div class="bars x" id="bars-x"></div>
+        </div>
+        <div class="tbl">
+          <h5>Recent pull requests</h5>
+          <table>
+            <thead><tr><th>PR</th><th>Spec</th><th>Tier</th><th>Agents</th><th>Human edits</th><th>Lead time</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#1288</td><td>BILL-412 due-date drift</td><td><span class="tier t1">T1</span></td><td class="mono">3</td><td class="mono">0</td><td class="mono">2h 10m</td></tr>
+              <tr><td class="mono">#1285</td><td>API-219 export rate limit</td><td><span class="tier t2">T2</span></td><td class="mono">4</td><td class="mono">0</td><td class="mono">7h 42m</td></tr>
+              <tr><td class="mono">#1281</td><td>WEB-77 empty-state copy</td><td><span class="tier t1">T1</span></td><td class="mono">1</td><td class="mono">1</td><td class="mono">48m</td></tr>
+              <tr><td class="mono">#1279</td><td>AUTH-88 SAML SSO</td><td><span class="tier t3">T3</span></td><td class="mono">5</td><td class="mono">3</td><td class="mono">2d 6h</td></tr>
+              <tr><td class="mono">#1274</td><td>OPS-31 retry on 503</td><td><span class="tier t2">T2</span></td><td class="mono">2</td><td class="mono">0</td><td class="mono">5h 05m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="foot">Mock dashboard with sample data. It's the view design partners get; the numbers are illustrative, not customer results.</div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">A copilot in an IDE vs. a factory.</h2>
+      <p class="lede">Copilots are great, and we use them every day. They're the wrong shape for owning a ticket from spec to merge.</p>
+    </div>
+    <table class="cmp">
+      <thead><tr><th><span class="sr">Dimension</span></th><th>Copilot in an IDE</th><th>Linesmith</th></tr></thead>
+      <tbody>
+        <tr><th>Unit of work</th><td>A prompt, a file, a diff in your editor</td><td>A ticket, from spec to merged PR</td></tr>
+        <tr><th>Who drives</th><td>A developer, the whole time</td><td>The line. People own the gates and the hard calls</td></tr>
+        <tr><th>Parallelism</th><td>One session per developer</td><td>Several agents per ticket, each in its own worktree</td></tr>
+        <tr><th>What judges the code</th><td>The same session that wrote it</td><td>Tests written from the spec first, locked from agents</td></tr>
+        <tr><th>Review</th><td>Every diff gets the same attention</td><td>Risk tier decides who reviews and how deep</td></tr>
+        <tr><th>Provenance</th><td>Gone when the chat closes</td><td>Spec, plan, agents, models, tests and approvals on every PR</td></tr>
+        <tr><th>After an incident</th><td>Someone writes a postmortem</td><td>A regression test, rule or eval the next run must pass</td></tr>
+        <tr><th>What you can measure</th><td>Suggestions accepted</td><td>Lead time, first-pass merges, escaped defects</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="beta">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Coming in the private beta.</h2>
+      <p class="lede">What design partners get first, and what's still behind the door.</p>
+    </div>
+    <div class="shelf">
+      <div class="bx w8">
+        <h3>Spec linting</h3>
+        <p>Before a ticket enters the line, Linesmith flags missing acceptance criteria, undefined error states and scope hiding in adjectives.</p>
+        <div class="mini">API-219  x no behaviour defined when burst exceeds limit
+         x "fast" is not a number (p95 target?)
+         + out of scope listed: admin exports</div>
+        <span class="chip prog" style="margin-top:14px">Private beta</span>
+      </div>
+      <div class="bx">
+        <h3>Risk tiers as code</h3>
+        <p>Rules live in your repo: paths, owners, blast radius. Versioned and reviewed like anything else.</p>
+        <span class="chip prog">Private beta</span>
+      </div>
+      <div class="bx">
+        <h3>Provenance manifest</h3>
+        <p>Spec version, plan, agent runs, models, token spend, test hashes and approvals, attached to every PR.</p>
+        <span class="chip prog">Private beta</span>
+      </div>
+      <div class="bx">
+        <h3>Model routing per station</h3>
+        <p>A stronger model for planning and review, a cheaper one for build slices. Your keys, your mix.</p>
+        <span class="chip prog">Private beta</span>
+      </div>
+      <div class="bx locked">
+        <div class="body"><h3>Incident to test autopilot</h3><p>Paged alert in, regression test and fix spec out, linked to the change that caused it.</p></div>
+        <div class="veil"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>Locked</b><span>Opens to beta teams in a later wave</span></div>
+      </div>
+      <div class="bx w6 locked">
+        <div class="body"><h3>Cross-repo migrations</h3><p>One spec, many repositories, one coordinated set of PRs with a shared rollout plan and a single rollback.</p></div>
+        <div class="veil"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>Locked</b><span>On the roadmap, not in the first wave</span></div>
+      </div>
+      <div class="bx w6 locked">
+        <div class="body"><h3>Cost per merged PR</h3><p>Spend by station, model and tier, next to lead time, so you can see where tokens buy quality and where they don't.</p></div>
+        <div class="veil"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>Locked</b><span>Opens to beta teams in a later wave</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap trust">
+    <div>
+      <h2 class="h">Your code, your keys, your cloud.</h2>
+      <p class="lede">We're pre-launch, so here's the plain version: what's built, what's in progress, and what's planned. No badges we haven't earned.</p>
+    </div>
+    <ul class="ledger">
+      <li><b>Bring your own model keys</b><p>Model calls go out on your account. We don't resell tokens and we don't train on your code.</p><span class="chip ok">In beta build</span></li>
+      <li><b>Isolated worktrees, one container per agent</b><p>Each agent gets a disposable container, a token scoped to one repo, and no outbound network unless you allow it.</p><span class="chip ok">In beta build</span></li>
+      <li><b>Audit log of every agent action</b><p>Tool calls, file writes, gate decisions and approvals, exportable as JSON.</p><span class="chip ok">In beta build</span></li>
+      <li><b>Runners in your cloud or VPC</b><p>Runners deploy into your AWS or GCP account. Code stays there; only run metadata comes back.</p><span class="chip prog">Design partners</span></li>
+      <li><b>Data retention</b><p>Repo contents live only for the run, then get deleted. Log retention is configurable.</p><span class="chip prog">In progress</span></li>
+      <li><b>SOC 2 Type I</b><p>Controls being put in place ahead of the audit.</p><span class="chip prog">In progress</span></li>
+      <li><b>SOC 2 Type II, SSO / SAML, SCIM</b><p>After Type I and before general availability.</p><span class="chip plan">Planned</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Pilot first. Then we talk.</h2>
+      <p class="lede">Pricing will follow what the line actually delivers. Pilots come first, so both sides have numbers.</p>
+    </div>
+    <div class="tiers">
+      <div class="tierc">
+        <div class="nm">Pilot</div><div class="pr2">4 weeks &middot; free for design partners</div>
+        <ul><li>One repo, one team</li><li>Up to 20 tickets through the line</li><li>Weekly review with the founding team</li><li>Factory metrics, before and after</li></ul>
+        <a class="btn ghost" href="#join" data-umami-event="tier_pilot">Apply with the waitlist</a>
+      </div>
+      <div class="tierc mid">
+        <div class="nm">Team</div><div class="pr2">10&ndash;200 engineers &middot; priced at beta</div>
+        <ul><li>All repos in one org</li><li>Risk tiers and gates as code</li><li>Linear, Jira and GitHub Issues</li><li>Factory metrics dashboard</li></ul>
+        <a class="btn" href="#join" data-umami-event="tier_team">Join the waitlist</a>
+      </div>
+      <div class="tierc">
+        <div class="nm">Enterprise</div><div class="pr2">Talk to us</div>
+        <ul><li>Runners in your VPC</li><li>SSO, audit export, custom retention</li><li>Security review support</li><li>A shared channel with the engineers who built it</li></ul>
+        <a class="btn ghost" href="mailto:alex.morgan.tlv@gmail.com?subject=Linesmith%20for%20our%20team" data-umami-event="tier_enterprise">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h">Questions we get.</h2><span></span></div>
+    <div class="faq">
+      <div>
+        <details><summary>Is this another coding agent?</summary><p>No. Linesmith runs the agents and models you'd pick anyway and adds the factory around them: contracts, isolation, locked tests, risk routing and metrics. The agents are the workers. Linesmith is the floor.</p></details>
+        <details><summary>What happens when a spec is vague?</summary><p>It doesn't enter the line. The Spec station posts specific questions on the ticket and waits. Most bad runs start with a vague spec, so that's where we stop them.</p></details>
+        <details><summary>Will it merge to main without a person?</summary><p>Only if you allow it, only for Tier 1, and only on green. By default every PR needs at least one human approval.</p></details>
+        <details><summary>Which languages and stacks?</summary><p>Anything your CI can build and test. The first beta waves focus on TypeScript, Python and Go services that already have a test suite.</p></details>
+      </div>
+      <div>
+        <details><summary>Which models does it use?</summary><p>Your choice, per station. Planning and review usually want a stronger model; build slices can often use a cheaper one. You bring the keys.</p></details>
+        <details><summary>How is this different from the open blueprint?</summary><p>The <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">software-factory blueprint</a> is the method: templates, gates and checklists you can run yourself. Linesmith is the managed version: runners, isolation, routing, metrics, and people on call when it breaks.</p></details>
+        <details><summary>Do you train on our code?</summary><p>No. Your code is used to run your tickets and then deleted. Model calls go through your own keys and your provider's terms.</p></details>
+        <details><summary>When can we start?</summary><p>The private beta opens in waves from early 2027. Pilots go first to teams that tell us what they'd automate first, and referrals move you up the list.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="wrap note">
+    <div>
+      <img src="/alex.jpg" alt="Alex Morgan" width="140" height="140" loading="lazy">
+      <div class="who"><b>Alex Morgan</b>Founder-engineer</div>
+    </div>
+    <div>
+      <blockquote>
+        <p>Hi, I'm Alex. I've spent the last seven years building ML and agent systems that real users touched, most recently RAG products and browser agents.</p>
+        <p>This year I kept running the same experiment: give agents real tickets, measure what reaches main. The models were rarely the problem. What was missing was boring: a contract for the work, tests the agent can't touch, a way to route risk, a record of who did what. I wrote it down as an <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">open blueprint</a>, then built <a href="https://agentlint.alexmorgan.workers.dev" target="_blank" rel="noopener">agentlint</a> to check the files agents read.</p>
+        <p>Linesmith is the managed version of that factory. It's early, and I'd rather show you a working line than a deck. If your team has 10 to 200 engineers and you want agents owning whole tickets without lowering the bar, tell me what you'd automate first. I read every answer.</p>
+      </blockquote>
+      <div class="links"><a href="https://x.com/alex_morgan_ai" target="_blank" rel="noopener">X</a><a href="https://github.com/alexmorgan-ai" target="_blank" rel="noopener">GitHub</a><a href="https://linktr.ee/alexmorgan_ai" target="_blank" rel="noopener">Linktree</a><a href="/log/">Build log</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap box">
+    <h2 class="display">Put your first ticket on the line.</h2>
+    <a class="btn sig" href="#join" data-umami-event="final_join">Join the waitlist <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Linesmith. From the team behind the open software-factory blueprint and agentlint.</span>
+    <nav aria-label="Footer">
+      <a href="/log/">Log</a><a href="/log/rss.xml">RSS</a><a href="/demo">Demo</a>
+      <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">Blueprint</a>
+      <a href="https://agentlint.alexmorgan.workers.dev" target="_blank" rel="noopener">agentlint</a>
+      <a href="https://x.com/alex_morgan_ai" target="_blank" rel="noopener">X</a>
+      <a href="https://github.com/alexmorgan-ai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linktr.ee/alexmorgan_ai" target="_blank" rel="noopener">Linktree</a>
+    </nav>
+  </div>
+</footer>
+<script src="/app.js?v=6" defer></script>
+</body>
+</html>

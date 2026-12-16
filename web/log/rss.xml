@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Linesmith build log</title>
+  <link>https://linesmith.alexmorgan.workers.dev/log/</link>
+  <atom:link href="https://linesmith.alexmorgan.workers.dev/log/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>What we built this week on Linesmith, the managed software factory. Pre-launch, in public.</description>
+  <language>en</language>
+  <lastBuildDate>Wed, 16 Dec 2026 18:00:00 GMT</lastBuildDate>
+  <item>
+    <title>The waitlist is open, and the demo is a script on purpose</title>
+    <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-16</link>
+    <guid isPermaLink="false">linesmith-log-2026-12-16</guid>
+    <pubDate>Wed, 16 Dec 2026 18:00:00 GMT</pubDate>
+    <description>Linesmith has a front door: a private beta waitlist with referral links, and a deterministic demo of a ticket going down the line. Why the demo is a script and not a live run.</description>
+  </item>
+  <item>
+    <title>Risk tiers are code owners with opinions</title>
+    <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-14</link>
+    <guid isPermaLink="false">linesmith-log-2026-12-14</guid>
+    <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+    <description>Model-scored risk was confident and inconsistent. Tiers are now plain rules in the repo; the model only explains a rule that fired.</description>
+  </item>
+  <item>
+    <title>Locked tests, take three</title>
+    <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-12</link>
+    <guid isPermaLink="false">linesmith-log-2026-12-12</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Read-only mounts and directory hashes weren't enough. Verify now writes a manifest of the tests that judge a run, and the runner config is part of the lock.</description>
+  </item>
+  <item>
+    <title>Why a factory and not a better agent</title>
+    <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-10</link>
+    <guid isPermaLink="false">linesmith-log-2026-12-10</guid>
+    <pubDate>Thu, 10 Dec 2026 19:00:00 GMT</pubDate>
+    <description>The software-factory blueprint and agentlint went public. Agent failures on real tickets were process problems, and factories solved those a long time ago.</description>
+  </item>
+</channel>
+</rss>

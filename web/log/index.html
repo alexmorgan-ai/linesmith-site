@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build log · Linesmith</title>
+<meta name="description" content="What we built this week on Linesmith, the managed software factory. Pre-launch, in public.">
+<link rel="canonical" href="https://linesmith.alexmorgan.workers.dev/log/">
+<meta name="theme-color" content="#f4f2ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linesmith">
+<meta property="og:title" content="Linesmith build log">
+<meta property="og:description" content="What we built this week on Linesmith, the managed software factory. Pre-launch, in public.">
+<meta property="og:url" content="https://linesmith.alexmorgan.workers.dev/log/">
+<meta property="og:image" content="https://linesmith.alexmorgan.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alex_morgan_ai">
+<meta name="twitter:image" content="https://linesmith.alexmorgan.workers.dev/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Linesmith build log" href="/log/rss.xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=6">
+<script defer src="https://analytics.pomegra.io/script.js" data-website-id="048496bc-76e2-4c30-9b20-daa924356293" data-domains="linesmith.alexmorgan.workers.dev" data-exclude-hash="true" data-exclude-search="true"></script>
+</head>
+<body>
+<header class="nav scrolled" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Linesmith home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#17160f"/><path d="M4.5 13h13" stroke="#f4f2ec" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f4f2ec"/><circle cx="12.5" cy="13" r="2" fill="#f4f2ec"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>
+      Linesmith
+    </a>
+    <ul>
+      <li><a href="/demo">Demo</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#security">Security</a></li>
+      <li><a href="/log/" aria-current="page">Log</a></li>
+    </ul>
+    <a class="btn" href="/#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main class="logpage">
+  <div class="wrap">
+    <h1 class="display">Build log.</h1>
+    <p class="lede" style="margin-top:20px">What we shipped, what broke, and what we changed our minds about. Pre-launch, written as it happens. <a href="/log/rss.xml">RSS</a>.</p>
+
+    <ol class="entries">
+      <li class="entry" id="2026-12-16">
+        <time datetime="2026-12-16">Wed 16 Dec 2026</time>
+        <article>
+          <h2>The waitlist is open, and the demo is a script on purpose</h2>
+          <div class="body">
+            <p>Linesmith has a front door now. You can join the private beta waitlist, get a referral link, and watch a ticket go down the line on the homepage.</p>
+            <p>The demo is a deterministic script, not a live run. Three reasons: a marketing page shouldn't spend anyone's tokens, a live agent run takes tens of minutes and mostly looks like CI waiting, and a scripted run is honest about being one. Every event in it is something the real line does: contract, slices, tests generated and locked before code, a denied write to a locked test, risk routing, rollout, a rule promoted at the end.</p>
+            <p>Next week: the first design-partner repo goes through Spec and Plan for real, with people reading every plan before Build starts.</p>
+          </div>
+        </article>
+      </li>
+      <li class="entry" id="2026-12-14">
+        <time datetime="2026-12-14">Mon 14 Dec 2026</time>
+        <article>
+          <h2>Risk tiers are code owners with opinions</h2>
+          <div class="body">
+            <p>We tried scoring risk from the diff with a model. It was confident and inconsistent, which is the worst combination for a gate. Tiers are now plain rules in the repo, reviewed like code:</p>
+            <ul>
+              <li><code>tier: 3</code> for anything under auth, payments, migrations or infra.</li>
+              <li><code>tier: 2</code> for public API surface or a new dependency.</li>
+              <li><code>tier: 1</code> for everything else, if the locked tests are green.</li>
+            </ul>
+            <p>A model still writes the "why this tier" line on the PR, but it can only explain a rule that fired, never pick the tier.</p>
+          </div>
+        </article>
+      </li>
+      <li class="entry" id="2026-12-12">
+        <time datetime="2026-12-12">Sat 12 Dec 2026</time>
+        <article>
+          <h2>Locked tests, take three</h2>
+          <div class="body">
+            <p>Take one: mount the test directory read-only. An agent couldn't edit the failing test, so it wrote a new test file with a near-identical name, made that one pass, and reported green.</p>
+            <p>Take two: hash the test directory. Better, until an agent changed the test runner config to skip a folder.</p>
+            <p>Take three, the current one: Verify writes a manifest of exactly which tests judge the run, by path and hash, and the runner config is part of the lock. CI runs only the manifest, and any write under a locked path is denied and turned into a question on the ticket. Nothing about this is clever. It just closes the doors we watched agents walk through.</p>
+          </div>
+        </article>
+      </li>
+      <li class="entry" id="2026-12-10">
+        <time datetime="2026-12-10">Thu 10 Dec 2026</time>
+        <article>
+          <h2>Why a factory and not a better agent</h2>
+          <div class="body">
+            <p>Today the <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">software-factory blueprint</a> went public, along with <a href="https://github.com/alexmorgan-ai/agentlint" target="_blank" rel="noopener">agentlint</a>, a linter for the instruction files agents read.</p>
+            <p>The short version of why: when we gave agents real tickets on our own repos, the failures were almost never "the model can't code". They were a vague spec, a test the agent quietly rewrote, a risky change reviewed like a typo fix, and no record of how a change was made. Those are process problems, and factories solved process problems a long time ago. Stations, contracts, gates, and a line that stops when something's wrong.</p>
+            <p>The blueprint is the method, free to run yourself. Linesmith will be the managed version.</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Linesmith</span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/log/rss.xml">RSS</a><a href="/demo">Demo</a>
+      <a href="https://x.com/alex_morgan_ai" target="_blank" rel="noopener">X</a>
+      <a href="https://github.com/alexmorgan-ai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linktr.ee/alexmorgan_ai" target="_blank" rel="noopener">Linktree</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
