@@ -4,9 +4,16 @@
   <title>Linesmith build log</title>
   <link>https://linesmith.alexmorgan.workers.dev/log/</link>
   <atom:link href="https://linesmith.alexmorgan.workers.dev/log/rss.xml" rel="self" type="application/rss+xml"/>
-  <description>What we built this week on Linesmith, the managed software factory. Pre-launch, in public.</description>
+  <description>What we built this week on Linesmith, production-grade vibe coding. Pre-launch, in public.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 18:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 21:00:00 GMT</lastBuildDate>
+  <item>
+    <title>We stopped saying "spec in, PR out"</title>
+    <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-16-pitch</link>
+    <guid isPermaLink="false">linesmith-log-2026-12-16-pitch</guid>
+    <pubDate>Wed, 16 Dec 2026 21:00:00 GMT</pubDate>
+    <description>A PR is the wrong unit. Linesmith is now production-grade vibe coding: ideas in from Slack or Linear, a live features graph, a fleet of long-running agents, and your gates deciding what ships.</description>
+  </item>
   <item>
     <title>The waitlist is open, and the demo is a script on purpose</title>
     <link>https://linesmith.alexmorgan.workers.dev/log/#2026-12-16</link>

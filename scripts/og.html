@@ -1,28 +1,48 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face { font-family: "Archivo"; src: url(../web/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
-@font-face { font-family: "JB"; src: url(../web/fonts/jbmono.woff2) format("woff2"); font-weight: 400 700; }
-html,body{margin:0;width:1200px;height:630px;background:#f4f2ec;color:#17160f;font-family:Archivo}
+@font-face { font-family: "Overpass"; src: url(../web/fonts/overpass.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "OM"; src: url(../web/fonts/overpass-mono.woff2) format("woff2"); font-weight: 300 700; }
+html,body{margin:0;width:1200px;height:630px;background:#f5f6f4;color:#0e1116;font-family:Overpass}
 .c{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:56px 64px 0;overflow:hidden}
-.b{display:flex;align-items:center;gap:14px;font-stretch:112%;font-weight:700;font-size:30px;letter-spacing:-.02em}
+.b{display:flex;align-items:center;gap:14px;font-weight:850;font-size:30px;letter-spacing:-.02em}
 .b svg{width:40px;height:40px}
-.tag{position:absolute;top:62px;right:64px;font-family:JB;font-size:18px;color:#66635a;border:1px solid #c4bfb0;border-radius:8px;padding:8px 12px}
-h1{margin:58px 0 0;font-stretch:112%;font-weight:650;letter-spacing:-.035em;line-height:.98;font-size:92px}
-h1 span{color:#66635a}
-.rib{position:absolute;left:64px;right:64px;bottom:0;border-top:2px solid #17160f;display:grid;grid-template-columns:repeat(8,1fr)}
-.rib div{padding:16px 0 30px 14px;border-left:1px solid #d6d2c5;position:relative}
-.rib div:first-child{border-left:0;padding-left:0}
-.rib b{display:block;font-family:JB;font-weight:400;font-size:14px;color:#66635a}
-.rib i{display:block;font-style:normal;font-stretch:84%;font-weight:650;text-transform:uppercase;letter-spacing:.06em;font-size:19px;margin-top:4px}
-.rib div.on i{color:#b93c06}
-.rib div.on::before{content:"";position:absolute;left:0;right:0;top:-4px;height:5px;background:#e4500f}
-.lock{position:absolute;right:64px;top:250px;width:300px;background:#12120e;color:#ece9df;border-radius:14px;padding:18px 20px;font-family:JB;font-size:15px;line-height:1.6;box-shadow:0 30px 60px -30px rgba(23,22,15,.6)}
-.lock .r{color:#ff8f7a}.lock .g{color:#8fd3a8}.lock .o{color:#ffb38a}.lock .m{color:#868275}
+.tag{position:absolute;top:60px;right:64px;font-family:OM;font-size:17px;color:#3b424a;border:1.5px solid #d9ddd8;border-radius:999px;padding:8px 16px;background:#fff}
+h1{margin:44px 0 0;font-weight:850;letter-spacing:-.04em;line-height:.93;font-size:96px}
+p{margin:22px 0 0;font-size:26px;color:#3b424a;font-weight:500}
+p b{color:#0e1116;font-weight:800}
+svg.map{position:absolute;left:0;bottom:0}
+.lbl{font:700 15px Overpass;fill:#0e1116}
+.g{font:750 15px Overpass;fill:#0e1116}
 </style></head><body><div class="c">
-<div class="b"><svg viewBox="0 0 26 26"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#17160f"/><path d="M4.5 13h13" stroke="#f4f2ec" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f4f2ec"/><circle cx="12.5" cy="13" r="2" fill="#f4f2ec"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>Linesmith</div>
-<div class="tag">private beta &middot; waitlist open</div>
-<h1>Specs in.<br><span>Reviewed pull<br>requests out.</span></h1>
-<div class="lock"><span class="m">[verify]</span> <span class="o">tests locked</span><br><span class="m">[build ]</span> edit spec.ts<br><span class="r">x write denied</span><br><span class="m">[verify]</span> <span class="g">9/9 passing</span><br><span class="m">[review]</span> Tier 2 &middot; 1 owner</div>
-<div class="rib"><div><b>01</b><i>Spec</i></div><div><b>02</b><i>Plan</i></div><div><b>03</b><i>Build</i></div><div class="on"><b>04</b><i>Verify</i></div><div><b>05</b><i>Review</i></div><div><b>06</b><i>Ship</i></div><div><b>07</b><i>Run</i></div><div><b>08</b><i>Learn</i></div></div>
+<div class="b"><svg viewBox="0 0 26 26"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#0e1116"/><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>Linesmith</div>
+<div class="tag">private beta · waitlist open</div>
+<h1>Say it in Slack.<br>See it in production.</h1>
+<p><b>Production-grade vibe coding.</b> A fleet of agents builds it. Your gates ship it.</p>
+<svg class="map" width="1200" height="200" viewBox="0 0 1200 200">
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64,110 L120,110 L160,50 L420,50 L480,110 L700,110" stroke="#0b63ce"/>
+    <path d="M64,110 L120,110 L150,80 L420,80 L450,110 L700,110" stroke="#138a4b"/>
+    <path d="M64,110 L120,110 L150,140 L420,140 L450,110 L700,110" stroke="#7a3fc1"/>
+    <path d="M64,110 L120,110 L160,170 L420,170 L480,110 L700,110" stroke="#e8a300"/>
+    <path d="M690,110 L1010,110" stroke="#e4500f" stroke-width="10"/>
+  </g>
+  <g stroke-width="3.5">
+    <circle cx="230" cy="50" r="10" fill="#0b63ce" stroke="#0b63ce"/><circle cx="330" cy="50" r="10" fill="#fff" stroke="#0e1116"/>
+    <circle cx="230" cy="80" r="10" fill="#138a4b" stroke="#138a4b"/><circle cx="330" cy="80" r="10" fill="#138a4b" stroke="#138a4b"/>
+    <circle cx="230" cy="140" r="10" fill="#7a3fc1" stroke="#7a3fc1"/><circle cx="330" cy="140" r="10" fill="#fff" stroke="#0e1116"/>
+    <circle cx="230" cy="170" r="10" fill="#e8a300" stroke="#e8a300"/><circle cx="330" cy="170" r="10" fill="#fff" stroke="#c62828"/>
+  </g>
+  <g fill="#fff" stroke="#0e1116" stroke-width="3.5">
+    <rect x="-11" y="-11" width="22" height="22" rx="3" transform="translate(760 110) rotate(45)" fill="#e4500f" stroke="#e4500f"/>
+    <rect x="-11" y="-11" width="22" height="22" rx="3" transform="translate(830 110) rotate(45)" fill="#e4500f" stroke="#e4500f"/>
+    <rect x="-11" y="-11" width="22" height="22" rx="3" transform="translate(900 110) rotate(45)" fill="#ffe7ad" stroke="#9a5c00"/>
+    <rect x="-11" y="-11" width="22" height="22" rx="3" transform="translate(970 110) rotate(45)"/>
+  </g>
+  <text class="g" x="760" y="150" text-anchor="middle">Preview</text><text class="g" x="830" y="150" text-anchor="middle">Checks</text>
+  <text class="g" x="900" y="150" text-anchor="middle">Approval</text><text class="g" x="970" y="150" text-anchor="middle">Deploy</text>
+  <rect x="1010" y="88" width="140" height="44" rx="10" fill="#0e1116"/>
+  <text x="1026" y="117" style="font:850 18px Overpass" fill="#fff">Production</text>
+  <rect x="34" y="94" width="62" height="32" rx="8" fill="#0e1116"/><text x="65" y="116" text-anchor="middle" style="font:750 15px Overpass" fill="#fff">Idea</text>
+</svg>
 </div></body></html>

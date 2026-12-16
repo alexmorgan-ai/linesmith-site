@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build log · Linesmith</title>
-<meta name="description" content="What we built this week on Linesmith, the managed software factory. Pre-launch, in public.">
+<meta name="description" content="What we built this week on Linesmith, production-grade vibe coding. Pre-launch, in public.">
 <link rel="canonical" href="https://linesmith.alexmorgan.workers.dev/log/">
-<meta name="theme-color" content="#f4f2ec">
+<meta name="theme-color" content="#f5f6f4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Linesmith">
 <meta property="og:title" content="Linesmith build log">
-<meta property="og:description" content="What we built this week on Linesmith, the managed software factory. Pre-launch, in public.">
+<meta property="og:description" content="What we built this week on Linesmith, production-grade vibe coding. Pre-launch, in public.">
 <meta property="og:url" content="https://linesmith.alexmorgan.workers.dev/log/">
 <meta property="og:image" content="https://linesmith.alexmorgan.workers.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,24 +20,24 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Linesmith build log" href="/log/rss.xml">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=20">
 <script defer src="https://analytics.pomegra.io/script.js" data-website-id="048496bc-76e2-4c30-9b20-daa924356293" data-domains="linesmith.alexmorgan.workers.dev" data-exclude-hash="true" data-exclude-search="true"></script>
 </head>
 <body>
 <header class="nav scrolled" id="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Linesmith home">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#17160f"/><path d="M4.5 13h13" stroke="#f4f2ec" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f4f2ec"/><circle cx="12.5" cy="13" r="2" fill="#f4f2ec"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#0e1116"/><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>
       Linesmith
     </a>
     <ul>
       <li><a href="/demo">Demo</a></li>
-      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#gates">Gates</a></li>
       <li><a href="/#security">Security</a></li>
       <li><a href="/log/" aria-current="page">Log</a></li>
     </ul>
-    <a class="btn" href="/#join">Join the waitlist</a>
+    <a class="btn sm" href="/#join">Join the waitlist</a>
   </div>
 </header>
 
@@ -47,6 +47,25 @@
     <p class="lede" style="margin-top:20px">What we shipped, what broke, and what we changed our minds about. Pre-launch, written as it happens. <a href="/log/rss.xml">RSS</a>.</p>
 
     <ol class="entries">
+      <li class="entry new" id="2026-12-16-pitch">
+        <time datetime="2026-12-16">Wed 16 Dec 2026</time>
+        <article>
+          <h2>We stopped saying "spec in, PR out"</h2>
+          <div class="body">
+            <p>For a week the homepage said "Specs in. Reviewed pull requests out." Then I watched who actually wanted this. It was rarely the engineer with a spec. It was the head of product with an idea in Slack, and the engineer who'd have to keep it running afterwards.</p>
+            <p>A PR is the wrong unit. Nobody wants a PR. They want the thing live, and they want to sleep that night. So the pitch is now production-grade vibe coding: say the idea in Slack or Linear, watch it turn into a graph of features and tasks, let a fleet of long-running agents build it in parallel, and let your gates decide what ships.</p>
+            <p>What changed in the product, not just the words:</p>
+            <ul>
+              <li>The plan is a live features graph you approve before any agent starts, not a spec you write first.</li>
+              <li>Agents run for hours with a budget, checkpoints and a retry cap. After two failed retries they stop and ask in the thread.</li>
+              <li>Every run is replayable step by step: context read, tool calls, diffs, tests, decisions.</li>
+              <li>Org context (memory, design system, docs, ADRs, incidents) is a repo you own, and every step cites what it used.</li>
+              <li>Agents run on your Claude or Codex plan where the provider's terms allow it, otherwise your API keys. We don't resell tokens.</li>
+            </ul>
+            <p>What didn't change: locked tests, risk tiers as rules in your repo, previews, flagged rollouts, rollback. That part is why it isn't toy vibe coding. The demo on the homepage is still a script, and still says so.</p>
+          </div>
+        </article>
+      </li>
       <li class="entry" id="2026-12-16">
         <time datetime="2026-12-16">Wed 16 Dec 2026</time>
         <article>

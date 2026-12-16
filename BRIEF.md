@@ -68,3 +68,19 @@ Engineering teams of **10 to 200 developers**, GitHub-hosted, Linear/Jira/GitHub
 
 ## Metrics we'll report (only real numbers)
 Waitlist teams (public counter, real count), design partners, PRs through the line, % merged without human edits, escaped defects per 100 merged PRs, median lead time.
+
+---
+
+## v2 (2026-12-16): production-grade vibe coding
+
+"Specs in, reviewed PRs out" is retired. The product person throws ideas in (Slack, Linear, chat). Linesmith breaks them into a live features graph, puts a fleet of long-running agents on it, and ships outcomes to production behind gates.
+
+Hero options tested:
+1. "Say it in Slack. See it in production." (CHOSEN) Concrete input and output, names the channel buyers already live in, and "production" carries the quality promise. Lede holds the category label "production-grade vibe coding".
+2. "Throw ideas. Ship outcomes." Punchy but abstract, and every agent startup could say it.
+3. "Production-grade vibe coding." Clear category claim, but it reads like a label, not a promise, and "vibe coding" still makes senior engineers flinch as a headline. Used as the lede opener.
+
+Page order: hero (copy + live fleet panel) > features-graph demo (simulated) > fleet + workflow viewer > Slack thread (illustration) > gates > org context > integrations > what it needs from your repo > comparison (sourced, COMPETITORS.md) > pricing teaser > security status > FAQ > founder note > final CTA.
+Honesty rules: every demo and mock is labelled simulated or illustration. No invented metrics or estimates. Auto-merge is off by default. Using your own API keys is the supported path today; Claude/Codex plans are used only where the provider's terms explicitly allow it. Security rows carry statuses (in progress/planned).
+Reviews: team/design-review.md (UI/UX, impeccable) and team/critique.md (skeptical buyer). Fixed: empty hero, graph label halos, mobile table fade, fleet row wrapping, solid nav, repo-requirements block, estimate removed, auto-merge default, API-key path, illustration badge.
+Open from critique: real recording of a run on a toy repo, pricing ranges, a one-page threat model, mobile nav menu.

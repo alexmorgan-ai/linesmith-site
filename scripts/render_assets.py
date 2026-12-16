@@ -18,7 +18,7 @@ with sync_playwright() as p:
     for size, name in [(32, "favicon-32.png"), (180, "apple-touch-icon.png")]:
         pad = 0 if size == 32 else 18
         pg2 = b.new_page(viewport={"width": size, "height": size})
-        bg = "#f4f2ec" if pad else "transparent"
+        bg = "#f5f6f4" if pad else "transparent"
         pg2.set_content(f"<html><body style='margin:0;background:{bg};display:grid;place-items:center;width:{size}px;height:{size}px'><div style='width:{size-2*pad}px;height:{size-2*pad}px'>{svg.replace('<svg ', '<svg width=100% height=100% ')}</div></body></html>")
         pg2.screenshot(path=str(WEB / name), omit_background=not pad)
     b.close()
