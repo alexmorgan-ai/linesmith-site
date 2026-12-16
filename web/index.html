@@ -168,7 +168,7 @@
           <p class="mono" id="fleet-sum">waiting for the run to start</p>
         </div>
         <table class="mono" id="fleet-t">
-          <thead><tr><th scope="col">Agent</th><th scope="col">Task</th><th scope="col">State</th><th scope="col" class="num hide-s">Time</th><th scope="col" class="num hide-s">Checkpoints</th><th scope="col" class="num hide-s">Retries</th></tr></thead>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Task</th><th scope="col">State</th><th scope="col" class="num hide-s">Time</th><th scope="col" class="num hide-s" title="Saved states an agent resumes from instead of starting over">Checkpoints</th><th scope="col" class="num hide-s">Retries</th></tr></thead>
           <tbody></tbody>
         </table>
         <p class="board-f">Engines: Claude Code and Codex, on your API keys (or your plan where the provider allows it). Budget per task: 4h, max 2 retries, then it asks a human.</p>
@@ -205,8 +205,8 @@
         <ol class="msgs" id="msgs">
           <li class="msg"><span class="av av-s">S</span><div><p class="who">Sam <span>Product · 09:12</span></p><p><b class="at">@linesmith</b> build a referral program: invite a teammate, you both get a month free. Needs to be live before the January pricing change.</p></div></li>
           <li class="msg bot"><span class="av av-l"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg></span><div><p class="who">Linesmith <span>app · 09:13</span></p>
-            <p>Plan: <b>4 features, 12 tasks, 35 subtasks</b>. Context used: ADR-014 (money in integer cents), incident 2026-09-12 (double credit), design system InviteDialog.</p>
-            <p class="mono small">Risk: billing paths → tier 2 (owner: @dana). Nothing starts until you OK the plan.</p>
+            <p>Plan: <b>4 features, 12 tasks, 35 subtasks</b>. Context used: <span class="gl" tabindex="0" aria-describedby="gl-adr">ADR-014<span class="gl-tip" role="tooltip" id="gl-adr">Architecture decision record: a short doc in your repo that says how something must be built, and why.</span></span> (money in integer cents), incident 2026-09-12 (double credit), design system InviteDialog.</p>
+            <p class="mono small">Risk: billing paths → <span class="gl" tabindex="0" aria-describedby="gl-tier">tier 2<span class="gl-tip" role="tooltip" id="gl-tier">Risk level set by rules in your repo. Tier 2 means a code owner approves before anything merges.</span></span> (owner: @dana). Nothing starts until you OK the plan.</p>
             <p class="acts"><span class="sbtn pri">Approve plan</span><span class="sbtn">Open graph</span><span class="sbtn">Edit</span></p></div></li>
           <li class="msg"><span class="av av-d">D</span><div><p class="who">Dana <span>Eng lead · 09:20</span></p><p>Cap credits at 10 a year per workspace, then approved.</p></div></li>
           <li class="msg bot"><span class="av av-l"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg></span><div><p class="who">Linesmith <span>app · 16:40</span></p>

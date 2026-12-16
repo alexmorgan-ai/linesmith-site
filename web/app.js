@@ -392,7 +392,7 @@
       if (!vert) {
         const [, y] = P(0, li);
         const xs = origin[0] + Math.abs(y - origin[1]);
-        t.setAttribute('x', xs + 10); t.setAttribute('y', y - 13);
+        t.setAttribute('x', xs + (li === 0 || li === run.idea.feats.length - 1 ? 10 : 28)); t.setAttribute('y', y - 13);
       } else {
         const colw = (W - 24) / 2;
         const bx = 24 + (li % 2) * colw, by = 22 + Math.floor(li / 2) * 22;
@@ -492,8 +492,8 @@
     // trains (one per agent)
     trains = AGENTS.map((a, i) => {
       const g = el('g', { class: 'train', style: 'opacity:0' }, gTr);
-      el('rect', { x: 0, y: 0, width: 36, height: 18, rx: 5 }, g);
-      el('text', { x: 18, y: 13, 'text-anchor': 'middle' }, g).textContent = `a${i + 1}`;
+      el('rect', { x: -4, y: 0, width: 44, height: 18, rx: 5 }, g);
+      el('text', { x: 18, y: 13, 'text-anchor': 'middle' }, g).textContent = a.id;
       return { g, at: null };
     });
 
