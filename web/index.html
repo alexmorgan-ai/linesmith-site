@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Linesmith build log" href="/log/rss.xml">
 <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=22">
+<link rel="stylesheet" href="/styles.css?v=23">
 <script defer src="https://analytics.pomegra.io/script.js" data-website-id="048496bc-76e2-4c30-9b20-daa924356293" data-domains="linesmith.alexmorgan.workers.dev" data-exclude-hash="true" data-exclude-search="true"></script>
 </head>
 <body>
@@ -38,75 +38,71 @@
       <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#0e1116"/><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg>
       Linesmith
     </a>
-    <ul>
-      <li><a href="#demo">Demo</a></li>
+    <ul class="nav-links">
+      <li><a href="#demo">How it works</a></li>
       <li><a href="#gates">Gates</a></li>
       <li><a href="#compare">Compare</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="/log/">Log</a></li>
+      <li><a href="/log/">Build log</a></li>
     </ul>
-    <a class="btn sm" href="#join" data-cta="nav">Join the waitlist</a>
+    <a class="btn sm" href="#join" data-cta="nav">Join<span class="long"> the waitlist</span></a>
+    <details class="menu" id="menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary>
+      <nav class="menu-sheet" aria-label="Sections">
+        <a href="#demo">How it works</a><a href="#fleet">The fleet</a><a href="#gates">Gates</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/log/">Build log</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-   <div class="hero-copy">
+  <div class="wrap wide hero-band">
     <h1 class="display">Say it in Slack.<br>See it in production.</h1>
-    <p class="lede"><strong>Production-grade vibe coding</strong> for product teams. Throw an idea in from Slack or Linear. Linesmith turns it into a live graph of features and tasks, puts a fleet of long-running agents on it, and nothing reaches production without passing your gates.</p>
+    <div class="hero-row">
+      <p class="lede"><strong>Production-grade vibe coding</strong> for product teams. Throw an idea in from Slack or Linear. Linesmith turns it into a live graph of features and tasks, puts a fleet of long-running agents on it, and nothing reaches production without passing your gates.</p>
+      <div class="hero-act">
+      <form class="wl" id="join" novalidate>
+        <div class="row">
+          <label class="sr" for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="f-err">
+          <button class="btn" type="submit" id="f-go">Join the waitlist</button>
+        </div>
+        <div class="more" id="f-more" hidden>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Northwind"></div>
+          <div class="field"><label for="f-size">Engineers on the team</label>
+            <select id="f-size" name="size"><option value="">Choose one</option><option>1-9</option><option>10-49</option><option>50-99</option><option>100-200</option><option>200+</option></select></div>
+          <div class="field span2"><label for="f-role">Your role</label>
+            <select id="f-role" name="role"><option value="">Choose one</option><option>Founder / CEO</option><option>Head of Product / PM</option><option>CTO / VP Engineering</option><option>Engineering manager</option><option>Staff / principal engineer</option><option>Platform / DevEx</option><option>Software engineer</option><option>Other</option></select></div>
+          <div class="field span2"><label for="f-auto">What's the first idea you'd throw in? <i>(optional, it decides who gets a pilot first)</i></label>
+            <textarea id="f-auto" name="automate" maxlength="600" placeholder="e.g. a referral program before the January pricing change"></textarea></div>
+          <input class="hp" type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="submitrow span2">
+            <button class="btn" type="submit" id="f-submit">Reserve my spot</button>
+            <span class="note">All four are optional. One email when your wave opens, no newsletter.</span>
+          </div>
+        </div>
+        <p class="err" id="f-err" role="alert" aria-live="assertive"></p>
+        <p class="count" id="count" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="count-t">Private beta for teams of 10 to 200 engineers. Pilots start Q1 2027.</span></p>
+      </form>
 
-    <form class="wl" id="join" novalidate>
-      <div class="row">
-        <label class="sr" for="f-email">Work email</label>
-        <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-        <button class="btn" type="submit" id="f-go">Join the waitlist</button>
-      </div>
-      <div class="more" id="f-more" hidden>
-        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Northwind"></div>
-        <div class="field"><label for="f-size">Engineers on the team</label>
-          <select id="f-size" name="size"><option value="">Choose one</option><option>1-9</option><option>10-49</option><option>50-99</option><option>100-200</option><option>200+</option></select></div>
-        <div class="field span2"><label for="f-role">Your role</label>
-          <select id="f-role" name="role"><option value="">Choose one</option><option>Founder / CEO</option><option>Head of Product / PM</option><option>CTO / VP Engineering</option><option>Engineering manager</option><option>Staff / principal engineer</option><option>Platform / DevEx</option><option>Software engineer</option><option>Other</option></select></div>
-        <div class="field span2"><label for="f-auto">What's the first idea you'd throw in? <i>(optional, it decides who gets a pilot first)</i></label>
-          <textarea id="f-auto" name="automate" maxlength="600" placeholder="e.g. a referral program before the January pricing change"></textarea></div>
-        <input class="hp" type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="submitrow span2">
-          <button class="btn" type="submit" id="f-submit">Reserve my spot</button>
-          <span class="note">One email when your wave opens. No newsletter.</span>
+      <div class="done" id="done" hidden aria-live="polite">
+        <p class="pos"><strong id="d-pos">#1</strong> <span id="d-of">on the waitlist</span></p>
+        <p id="d-msg">Invite 3 teammates to jump ahead. Each signup through your link moves you up 5 places.</p>
+        <div class="ladder" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="ladder-l" id="d-refs">0 of 3 invites joined</p>
+        <div class="reflink">
+          <label class="sr" for="d-link">Your referral link</label>
+          <input id="d-link" readonly value="">
+          <button class="btn ghost" type="button" id="d-copy">Copy</button>
+        </div>
+        <div class="share">
+          <a class="btn ghost" id="d-x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg>Share on X</a>
+          <a class="btn ghost" id="d-li" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11z"/></svg>Share on LinkedIn</a>
         </div>
       </div>
-      <p class="err" id="f-err" role="alert"></p>
-      <p class="count" id="count" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="count-t">Private beta for teams of 10 to 200 engineers. Pilots start Q1 2027.</span></p>
-    </form>
-
-    <div class="done" id="done" hidden aria-live="polite">
-      <p class="pos"><strong id="d-pos">#1</strong> <span id="d-of">on the waitlist</span></p>
-      <p id="d-msg">Invite 3 teammates to jump ahead. Each signup through your link moves you up 5 places.</p>
-      <div class="ladder" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="ladder-l" id="d-refs">0 of 3 invites joined</p>
-      <div class="reflink">
-        <label class="sr" for="d-link">Your referral link</label>
-        <input id="d-link" readonly value="">
-        <button class="btn ghost" type="button" id="d-copy">Copy</button>
-      </div>
-      <div class="share">
-        <a class="btn ghost" id="d-x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg>Share on X</a>
-        <a class="btn ghost" id="d-li" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11z"/></svg>Share on LinkedIn</a>
       </div>
     </div>
-   </div>
-   <aside class="hf" aria-label="Simulated fleet, live view">
-    <div class="hf-top"><span class="hf-live"><i></i>Fleet</span><span class="mono" id="hf-clock">T+03:12:40</span><span class="hf-tag">simulated</span></div>
-    <p class="hf-idea"><span>@linesmith</span> build a referral program: invite a teammate, both get a month free</p>
-    <svg class="hf-g" viewBox="0 0 360 120" aria-hidden="true">
-      <path d="M20 60 H90" class="e"/><path d="M90 60 C120 60 120 22 150 22 H346" class="e l1"/><path d="M90 60 H346" class="e l2"/><path d="M90 60 C120 60 120 98 150 98 H346" class="e l3"/>
-      <circle cx="20" cy="60" r="7" class="n idea"/><circle cx="90" cy="60" r="6" class="n plan"/>
-      <g id="hf-nodes"></g>
-    </svg>
-    <ol class="hf-rows mono" id="hf-rows"></ol>
-    <p class="hf-foot mono" id="hf-foot"></p>
-   </aside>
   </div>
 
   <div class="wrap wide" id="demo">
@@ -126,8 +122,10 @@
       </div>
       <div class="map-bar">
         <p class="sim"><span class="simtag">Simulated demo</span> scripted, no models running<span id="idea-note"></span></p>
-        <p class="stats mono" id="stats">4 features · 12 tasks · 35 subtasks</p>
-        <p class="clock mono" id="clock">T+00:00</p>
+        <ol class="rail" id="rail" aria-label="Run phase">
+          <li data-p="plan"><i></i>Plan</li><li data-p="build"><i></i>Build</li><li data-p="gates"><i></i>Gates</li><li data-p="live"><i></i>Live</li>
+        </ol>
+        <p class="clock mono" id="clock" aria-live="off">T+00:00</p>
         <div class="ctl">
           <button type="button" class="icon" id="play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5l9 5.5-9 5.5z"/></svg></button>
           <button type="button" class="icon" id="replay" aria-label="Replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3a5 5 0 1 1-4.6 3H1.6A6.8 6.8 0 1 0 3.3 3.2L1.5 1.5V6h4.5L4.6 4.6A5 5 0 0 1 8 3z"/></svg></button>
@@ -136,7 +134,13 @@
       </div>
       <div class="map-stage">
         <svg id="graph" role="img" aria-labelledby="graph-t"><title id="graph-t">Features graph: the idea broken into features (lines) and tasks (stations), merging through gates into production.</title></svg>
+        <noscript><p class="nojs">The live graph needs JavaScript. In short: an idea becomes 4 features and 12 tasks, six agents build them in parallel, and the work merges through preview, checks, approval and a flagged deploy into production.</p></noscript>
         <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+        <div class="ship" id="ship" hidden>
+          <p class="ship-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span id="ship-t">Referral program is live</span></p>
+          <p class="ship-m mono" id="ship-m"></p>
+          <div class="ship-a"><button type="button" class="btn sm" id="ship-replay">Run it again</button><a class="btn sm ghost" href="#fleet">Open the fleet</a></div>
+        </div>
       </div>
       <ul class="legend" aria-label="Legend">
         <li><i class="lg-plan"></i>planned</li>
@@ -144,7 +148,8 @@
         <li><i class="lg-retry"></i>retry from checkpoint</li>
         <li><i class="lg-wait"></i>waiting for a human</li>
         <li><i class="lg-done"></i>done</li>
-        <li class="lg-hint">Tap any station for its subtasks</li>
+        <li class="lg-hint">Tap a station for its subtasks</li>
+        <li class="stats mono" id="stats">4 features · 12 tasks · 35 subtasks</li>
       </ul>
     </div>
   </div>
@@ -160,10 +165,10 @@
       <div class="board" aria-label="Fleet board">
         <div class="board-h">
           <p>Fleet</p>
-          <p class="mono" id="fleet-sum">0 working · 0 waiting</p>
+          <p class="mono" id="fleet-sum">waiting for the run to start</p>
         </div>
         <table class="mono" id="fleet-t">
-          <thead><tr><th scope="col">Agent</th><th scope="col">Task</th><th scope="col">State</th><th scope="col" class="num">Time</th><th scope="col" class="num hide-s">Ckpt</th><th scope="col" class="num hide-s">Retries</th></tr></thead>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Task</th><th scope="col">State</th><th scope="col" class="num hide-s">Time</th><th scope="col" class="num hide-s">Checkpoints</th><th scope="col" class="num hide-s">Retries</th></tr></thead>
           <tbody></tbody>
         </table>
         <p class="board-f">Engines: Claude Code and Codex, on your API keys (or your plan where the provider allows it). Budget per task: 4h, max 2 retries, then it asks a human.</p>
@@ -176,7 +181,7 @@
           </div>
           <span class="live" id="v-live">Live</span>
         </div>
-        <ol class="steps" id="steps"><li class="empty">Runs show up here as agents start working.</li></ol>
+        <ol class="steps" id="steps"><li class="empty">Pick an agent on the board or a station on the graph to see its run step by step.</li></ol>
         <div class="scrub">
           <button type="button" class="icon" id="v-replay" aria-label="Replay this run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></button>
           <label class="sr" for="v-range">Step through this run</label>
@@ -196,7 +201,7 @@
     </div>
     <div class="thread-grid">
       <div class="slack" id="slack-mock" aria-label="Example Slack thread (illustration)">
-        <div class="slack-h"><span class="hash">#</span>growth <span class="mono">· thread</span><span class="hf-tag illo">illustration</span></div>
+        <div class="slack-h"><span class="hash">#</span>growth <span class="mono">· thread</span><span class="tag illo">illustration</span></div>
         <ol class="msgs" id="msgs">
           <li class="msg"><span class="av av-s">S</span><div><p class="who">Sam <span>Product · 09:12</span></p><p><b class="at">@linesmith</b> build a referral program: invite a teammate, you both get a month free. Needs to be live before the January pricing change.</p></div></li>
           <li class="msg bot"><span class="av av-l"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4.5 13h13" stroke="#f5f6f4" stroke-width="1.6"/><circle cx="7.5" cy="13" r="2" fill="#f5f6f4"/><circle cx="12.5" cy="13" r="2" fill="#f5f6f4"/><rect x="16.5" y="10" width="6" height="6" rx="1.2" fill="#e4500f"/></svg></span><div><p class="who">Linesmith <span>app · 09:13</span></p>
@@ -306,13 +311,7 @@ budget: { per_task: 4h, retries: 2, then: ask_owner }</pre>
       <div><dt>Vercel and Cloudflare</dt><dd>A preview per feature and flagged rollouts. Other CI/CD through webhooks.</dd></div>
     </dl>
     <p class="fine">Product names are trademarks of their owners. Integrations are planned for the design-partner beta: Slack, Linear and GitHub first.</p>
-  </div>
-</section>
-
-<section class="repo" id="repo">
-  <div class="wrap">
-    <div class="head"><h2>What it needs from your repo</h2>
-      <p class="sub">No magic install. This is what a pilot asks of you, and what it doesn't do yet.</p></div>
+    <h3 class="repo-h" id="repo">What a pilot needs from your repo <span>No magic install, and what it doesn't do yet.</span></h3>
     <div class="repo-grid">
       <div class="repo-c"><h3>A GitHub App, not an admin token</h3><p>Read code, open branches and PRs, post checks. No admin scope, no access to branch protection or rules files, so agents can't loosen the gates they're held to.</p></div>
       <div class="repo-c"><h3>A setup file you own</h3><pre class="mono">.linesmith/setup.yml
@@ -334,14 +333,14 @@ secrets: preview-only</pre></div>
     </div>
     <div class="tablebox" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
       <table class="cmp">
-        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Cursor cloud agents</th><th scope="col">Devin</th><th scope="col">Codex cloud</th><th scope="col" class="us">Linesmith</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="us">Linesmith</th><th scope="col">Cursor cloud agents</th><th scope="col">Devin</th><th scope="col">Codex cloud</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Work starts from</th><td>A prompt, or a mention in Slack, Teams, GitHub or Linear<sup><a href="#s1">1</a></sup></td><td>A task, or a goal you give a Devin Bot<sup><a href="#s2">2</a></sup></td><td>A task from ChatGPT, the CLI or the desktop app<sup><a href="#s3">3</a></sup></td><td class="us">An idea in Slack or Linear, turned into a features graph you approve</td></tr>
-          <tr><th scope="row">What you watch</th><td>Agent runs, PRs with videos and screenshots<sup><a href="#s4">4</a></sup></td><td>Sessions, and boards of Bot work<sup><a href="#s2">2</a></sup></td><td>Task threads, live previews, SSH into the VM<sup><a href="#s3">3</a></sup></td><td class="us">The graph, the fleet board, replayable runs</td></tr>
-          <tr><th scope="row">Who approves what</th><td>Agents ask for permission in the thread<sup><a href="#s1">1</a></sup></td><td>PR review; KPIs and budgets for Bots<sup><a href="#s5">5</a></sup></td><td>Your normal PR review</td><td class="us">Risk tiers from rules in your repo</td></tr>
-          <tr><th scope="row">Reaches production by</th><td>PRs; Live Apps for internal tools<sup><a href="#s1">1</a></sup></td><td>Merged PRs<sup><a href="#s2">2</a></sup></td><td>PRs</td><td class="us">Preview, checks, approval, flagged deploy, watch window</td></tr>
-          <tr><th scope="row">How you pay</th><td>Plan, plus third-party models at API price and $0.25 per million tokens on Teams, own keys included<sup><a href="#s6">6</a></sup></td><td>$20 to $200 a month, or Teams at $80 a month into a shared credit pool<sup><a href="#s7">7</a></sup></td><td>Your ChatGPT plan<sup><a href="#s3">3</a></sup></td><td class="us">Flat per project. Your Claude or Codex plan or keys, no markup</td></tr>
-          <tr><th scope="row">Available</th><td>Today</td><td>Today</td><td>Today</td><td class="us">Waitlist. Pilots Q1 2027</td></tr>
+          <tr><th scope="row">Work starts from</th><td class="us">An idea in Slack or Linear, turned into a features graph you approve</td><td>A prompt, or a mention in Slack, Teams, GitHub or Linear<sup><a href="#s1">1</a></sup></td><td>A task, or a goal you give a Devin Bot<sup><a href="#s2">2</a></sup></td><td>A task from ChatGPT, the CLI or the desktop app<sup><a href="#s3">3</a></sup></td></tr>
+          <tr><th scope="row">What you watch</th><td class="us">The graph, the fleet board, replayable runs</td><td>Agent runs, PRs with videos and screenshots<sup><a href="#s4">4</a></sup></td><td>Sessions, and boards of Bot work<sup><a href="#s2">2</a></sup></td><td>Task threads, live previews, SSH into the VM<sup><a href="#s3">3</a></sup></td></tr>
+          <tr><th scope="row">Who approves what</th><td class="us">Risk tiers from rules in your repo</td><td>Agents ask for permission in the thread<sup><a href="#s1">1</a></sup></td><td>PR review; KPIs and budgets for Bots<sup><a href="#s5">5</a></sup></td><td>Your normal PR review</td></tr>
+          <tr><th scope="row">Reaches production by</th><td class="us">Preview, checks, approval, flagged deploy, watch window</td><td>PRs; Live Apps for internal tools<sup><a href="#s1">1</a></sup></td><td>Merged PRs<sup><a href="#s2">2</a></sup></td><td>PRs</td></tr>
+          <tr><th scope="row">How you pay</th><td class="us">Flat per project. Your Claude or Codex plan or keys, no markup</td><td>Plan, plus third-party models at API price and $0.25 per million tokens on Teams, own keys included<sup><a href="#s6">6</a></sup></td><td>$20 to $200 a month, or Teams at $80 a month into a shared credit pool<sup><a href="#s7">7</a></sup></td><td>Your ChatGPT plan<sup><a href="#s3">3</a></sup></td></tr>
+          <tr><th scope="row">Available</th><td class="us">Waitlist. Pilots Q1 2027</td><td>Today</td><td>Today</td><td>Today</td></tr>
         </tbody>
       </table>
     </div>
@@ -381,7 +380,7 @@ secrets: preview-only</pre></div>
         <ul><li>SSO and SCIM</li><li>Audit export and custom risk policy</li><li>Design partners first</li></ul>
       </div>
     </div>
-    <p class="cta-row"><a class="btn" href="#join" data-cta="pricing">Get a pilot slot</a></p>
+    <p class="cta-row"><a class="btn" href="#join" data-cta="pricing">Join the waitlist</a></p>
   </div>
 </section>
 
@@ -446,14 +445,14 @@ secrets: preview-only</pre></div>
   <div class="wrap">
     <span>© 2026 Linesmith. From the team behind the open software-factory blueprint and agentlint.</span>
     <nav aria-label="Footer">
-      <a href="/log/">Log</a><a href="/log/rss.xml">RSS</a><a href="/demo">Demo</a>
+      <a href="/log/">Build log</a><a href="/log/rss.xml">RSS</a><a href="/demo">Demo</a>
       <a href="https://github.com/alexmorgan-ai/software-factory" target="_blank" rel="noopener">Blueprint</a>
       <a href="https://agentlint.alexmorgan.workers.dev" target="_blank" rel="noopener">agentlint</a>
-      <a href="https://x.com/alex_morgan_ai" target="_blank" rel="noopener">X</a>
+      <a href="https://x.com/alex_morgan_ai" target="_blank" rel="noopener">X (Twitter)</a>
       <a href="https://github.com/alexmorgan-ai" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </footer>
-<script src="/app.js?v=22" defer></script>
+<script src="/app.js?v=23" defer></script>
 </body>
 </html>

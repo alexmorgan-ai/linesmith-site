@@ -68,11 +68,27 @@
   $('#d-x').addEventListener('click', () => track('share_x'));
   $('#d-li').addEventListener('click', () => track('share_linkedin'));
 
+  const emailIn = $('#f-email');
+  const setErr = (msg, info) => {
+    err.textContent = msg || ''; err.classList.toggle('info', !!info);
+    emailIn.setAttribute('aria-invalid', msg && !info ? 'true' : 'false');
+  };
+  const emailProblem = (v) => {
+    if (!v) return 'Enter your work email to join.';
+    if (!v.includes('@')) return 'That\u2019s missing an @. Try name@company.com.';
+    const dom = v.split('@').pop();
+    if (!dom) return 'Add the part after the @, like company.com.';
+    if (!/\.[a-z]{2,}$/i.test(dom)) return `\u201c${dom}\u201d needs an ending, like ${dom}.com.`;
+    if (/\s/.test(v)) return 'Emails can\u2019t have spaces. Check for a stray one.';
+    return EMAIL.test(v) ? '' : 'That email doesn\u2019t look right. Check for a typo?';
+  };
+  emailIn.addEventListener('input', () => { if (emailIn.getAttribute('aria-invalid') === 'true') setErr(''); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    err.textContent = '';
-    const email = $('#f-email').value.trim();
-    if (!EMAIL.test(email)) { err.textContent = 'That email doesn\u2019t look right. Check for a typo?'; $('#f-email').focus(); return; }
+    setErr('');
+    const email = emailIn.value.trim();
+    const bad = emailProblem(email);
+    if (bad) { setErr(bad); emailIn.focus(); return; }
     if (more.hidden) {
       more.hidden = false; $('#f-go').hidden = true;
       $('#f-company').focus(); track('waitlist_step1'); track('waitlist_step2');
@@ -88,14 +104,17 @@
     try {
       const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.ok) throw new Error(d.message || 'Something broke on our side. Try again in a minute.');
+      if (r.status === 400 && d.error === 'invalid_email') { more.hidden = true; $('#f-go').hidden = false; setErr('That email doesn\u2019t look right. Check for a typo?'); emailIn.focus(); return; }
+      if (r.status === 429) throw new Error(d.message || 'Too many signups from this network. Try again in an hour.');
+      if (!r.ok || !d.ok) throw new Error('Something broke on our side and nothing was saved. Try again in a minute.');
       if (!d.code) { form.hidden = true; return; }
       localStorage.setItem('ls_me', JSON.stringify(d));
       showDone(d); setCount(d.total);
+      if (d.existing) $('#d-msg').textContent = `You were already on the list, so nothing changed. You\u2019re #${d.position}. Your link still moves you up 5 places per signup.`;
       track('waitlist_joined', { size: body.size || 'na', role: body.role || 'na', ref: body.ref ? 'yes' : 'no' });
       done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     } catch (x) {
-      err.textContent = x.message;
+      setErr(navigator.onLine === false ? 'You\u2019re offline. Nothing was sent; reconnect and press Reserve again.' : (x.message && !/fetch|network|JSON/i.test(x.message) ? x.message : 'Couldn\u2019t reach the server. Nothing was saved; try again in a minute.'), false);
     } finally {
       btn.disabled = false; btn.textContent = 'Reserve my spot';
     }
@@ -525,11 +544,31 @@
     const tf = T <= ga[0] ? 0 : Math.min(1, (T - ga[0]) / (ga[4] - ga[0]));
     if (trunkLit) trunkLit.style.strokeDashoffset = trunkLen * (1 - tf);
     termEl && termEl.setAttribute('class', `term${T >= ga[4] ? ' on' : ''}`);
-    $('#clock').textContent = `${fmtT(T)}${T >= run.total ? ' · live' : playing ? '' : ' · paused'}`;
+    $('#clock').textContent = `${fmtT(T)}${T >= run.total ? '' : playing ? '' : ' · paused'}`;
+    const ph = T >= ga[4] ? 'live' : T >= ga[0] ? 'gates' : T > 0 ? 'build' : 'plan';
+    if (ph !== lastPh || force) {
+      lastPh = ph; const order = ['plan', 'build', 'gates', 'live'], k = order.indexOf(ph);
+      $$('#rail li').forEach((li, i) => { li.classList.toggle('passed', i < k || (ph === 'live' && i === k)); if (i === k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    }
+    showShip(T >= run.total);
     updateBoard(force);
     updateViewer(force);
     if (!drawer.hidden && selTask) fillDrawer(selTask);
   };
+
+  /* ---------- ship moment ---------- */
+  let lastPh = '', shipOn = false;
+  const ship = $('#ship');
+  const showShip = (on) => {
+    if (on === shipOn) return; shipOn = on;
+    if (!on) { ship.hidden = true; ship.classList.remove('in'); return; }
+    const merged = run.tasks.length, tests = run.tests;
+    const retried = run.tasks.filter((t) => t.retry).length;
+    $('#ship-t').textContent = `${run.idea.label} is live`;
+    $('#ship-m').textContent = `${merged} PRs merged · ${tests} tests added · ${retried} ${retried === 1 ? 'retry' : 'retries'} from a checkpoint · 1 human approval · behind ${(run.tasks.find((t) => /^Flag/.test(t.s)) || { sub: ['a flag'] }).sub[0]}`;
+    ship.hidden = false; if (!reduce) { ship.classList.remove('in'); void ship.offsetWidth; ship.classList.add('in'); }
+  };
+  $('#ship-replay').addEventListener('click', () => { track('demo_replay_ship'); load(IDEAS.indexOf(run.idea), $('#idea-note').textContent); });
 
   /* ---------- drawer ---------- */
   const openDrawer = (id) => {
@@ -588,13 +627,13 @@
     const sel = viewAgent();
     tbody.innerHTML = rows.map((r, i) => `<tr data-a="${i}" class="${sel === i ? 'sel' : ''}" tabindex="0">
       <td class="ag">${AGENTS[i].id}<small>${AGENTS[i].eng}</small></td>
-      <td class="task">${r.task ? `<i style="background:${r.task.color}"></i>${esc(r.task.s)}` : '<span style="color:#9aa3ad">none yet</span>'}</td>
+      <td class="task">${r.task ? `<i style="background:${r.task.color}"></i>${esc(r.task.s)}` : (T > 0 ? '<span class="dim">between tasks</span>' : '<span class="dim">queued</span>')}</td>
       <td><span class="chip ${r.state}">${r.label}</span></td>
-      <td class="num">${r.on ? fmt(r.on) : '·'}</td><td class="num hide-s">${r.ck}</td><td class="num hide-s">${r.rt}</td></tr>`).join('');
+      <td class="num hide-s">${r.on ? fmt(r.on) : '·'}</td><td class="num hide-s">${r.ck}</td><td class="num hide-s">${r.rt}</td></tr>`).join('');
     const working = rows.filter((r) => ['work', 'ckpt', 'retry', 'hand'].includes(r.state)).length;
     const waiting = run.tasks.filter((t) => stateOf(t, T) === 'wait').length;
     const doneN = run.tasks.filter((t) => stateOf(t, T) === 'done').length;
-    $('#fleet-sum').textContent = `${working} working · ${waiting} waiting on people · ${doneN}/${run.tasks.length} merged`;
+    $('#fleet-sum').textContent = T <= 0 ? `${run.tasks.length} tasks queued · run starts with the graph above` : `${working} working · ${waiting} waiting on people · ${doneN}/${run.tasks.length} merged`;
   };
   const pickRow = (tr) => { if (!tr) return; const i = +tr.dataset.a; viewSel = { agent: i }; live = true; track('fleet_row'); boardSig = ''; updateBoard(true); updateViewer(true); };
   tbody.addEventListener('click', (e) => pickRow(e.target.closest('tr')));
@@ -745,53 +784,21 @@
     io2.observe($('#slack-mock'));
   }
 
+  /* ---------- gates: light the trunk once, gate by gate ---------- */
+  const trunk = $('.trunk');
+  if (trunk) {
+    if (reduce) trunk.classList.add('lit');
+    else { const io3 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io3.disconnect(); trunk.classList.add('lit'); } }, { threshold: 0.5 }); io3.observe(trunk); }
+  }
+  /* ---------- mobile menu: close on pick, Esc, outside ---------- */
+  const menu = $('#menu');
+  if (menu) {
+    menu.addEventListener('click', (e) => { if (e.target.closest('.menu-sheet a')) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+
   /* ---------- small analytics hooks ---------- */
   $$('.qs details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) track('faq_open', { q: i + 1 }); }));
   $$('#sources a').forEach((a) => a.addEventListener('click', () => track('compare_source')));
-})();
-
-/* ---------- hero fleet panel (deterministic loop, simulated) ---------- */
-(() => {
-  const rows = document.getElementById('hf-rows'), g = document.getElementById('hf-nodes');
-  if (!rows || !g) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const C = ['#0b63ce', '#138a4b', '#7a3fc1'];
-  const T = [ // [agent, line, label, start, dur, flag]
-    ['a1', 0, 'invite_codes schema', 0, 7, ''], ['a2', 0, 'POST /invites + tests', 2, 9, ''],
-    ['a3', 1, 'credit ledger', 1, 11, 'wait'], ['a4', 1, 'fraud rules', 4, 8, 'retry'],
-    ['a5', 2, 'share page UI', 3, 8, ''], ['a6', 2, 'invite email', 6, 7, ''],
-    ['a1', 0, 'flag + 10% rollout', 10, 6, 'wait']];
-  const xs = [170, 220, 270, 320];
-  const per = [0, 0, 0];
-  const nodes = T.map(([, l]) => { const i = per[l]++; const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', xs[i]); c.setAttribute('cy', [22, 60, 98][l]); c.setAttribute('r', 6); c.setAttribute('class', 's todo'); c.setAttribute('stroke', C[l]); g.appendChild(c); return c; });
-  rows.innerHTML = T.slice(0, 6).map(() => '<li><span class="ag"></span><span class="tk"></span><span class="bar"><b></b></span><span class="hs"></span></li>').join('');
-  const lis = [...rows.children];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CYCLE = 22; let t = reduce ? 15 : 0.5;
-  const clock = document.getElementById('hf-clock'), foot = document.getElementById('hf-foot');
-  const draw = () => {
-    const st = T.map(([a, l, lab, s, d, f]) => { const p = Math.max(0, Math.min(1, (t - s) / d));
-      let k = p <= 0 ? 'queued' : p >= 1 ? (f === 'wait' && t < s + d + 4 ? 'waiting' : 'merged') : (f === 'retry' && p > .45 && p < .6 ? 'retry 1/2' : 'running');
-      return { a, l, lab, p, k }; });
-    st.forEach((s, i) => { nodes[i].setAttribute('class', 's ' + (s.k === 'queued' ? 'todo' : s.k === 'merged' ? '' : 'run')); nodes[i].setAttribute('fill', s.k === 'queued' ? '#0e1116' : C[s.l]); });
-    // show 6 most relevant rows: running/waiting first, then by start
-    const order = st.map((s, i) => [s, i]).filter(([s]) => s.k !== 'queued' || true)
-      .sort((x, y) => ({ running: 0, 'retry 1/2': 0, waiting: 1, queued: 2, merged: 3 }[x[0].k] - { running: 0, 'retry 1/2': 0, waiting: 1, queued: 2, merged: 3 }[y[0].k]) || x[1] - y[1]).slice(0, 6);
-    order.forEach(([s], j) => { const li = lis[j];
-      li.children[0].textContent = s.a;
-      li.children[1].innerHTML = '<i style="background:' + C[s.l] + '"></i>' + s.lab;
-      li.children[2].firstChild.style.width = Math.round(s.p * 100) + '%';
-      li.children[2].firstChild.style.background = s.k === 'merged' ? '#2fbf71' : C[s.l] === '#0b63ce' ? '#6aa8ff' : C[s.l] === '#138a4b' ? '#2fbf71' : '#b48cf0';
-      const lab = { running: 'running', 'retry 1/2': 'retry 1/2', waiting: 'needs OK', queued: 'queued', merged: 'merged' }[s.k];
-      li.children[3].textContent = lab; li.children[3].className = 'hs ' + ({ merged: 'ok', waiting: 'wait', 'retry 1/2': 'retry' }[s.k] || ''); });
-    const merged = st.filter((s) => s.k === 'merged').length, wait = st.filter((s) => s.k === 'waiting').length;
-    const secs = Math.round(t * 1200); const hh = String(Math.floor(secs / 3600)).padStart(2, '0'), mm = String(Math.floor(secs / 60) % 60).padStart(2, '0'), ss = String(secs % 60).padStart(2, '0');
-    clock.textContent = 'T+' + hh + ':' + mm + ':' + ss;
-    foot.textContent = merged + '/' + T.length + ' tasks merged · ' + st.filter((s) => s.k === 'running' || s.k === 'retry 1/2').length + ' agents running · ' + wait + ' waiting on you';
-  };
-  draw();
-  if (reduce) return;
-  let vis = true; new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(rows);
-  setInterval(() => { if (!vis || document.hidden) return; t += 0.25; if (t > CYCLE) t = 0; draw(); }, 250);
 })();
